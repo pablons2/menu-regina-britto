@@ -1,0 +1,28 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/core/http/server.ts",
+    "build": "tsc",
+    "start": "node dist/core/http/server.js",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2",
+    "cors": "^2",
+    "dotenv": "^16",
+    "express": "^5"
+  },
+  "devDependencies": {
+    "@amiceli/vitest-cucumber": "7.0.0",
+    "@types/cors": "^2",
+    "@types/express": "^5",
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface: #fff9f6;
+  --color-brand-burgundy: #5e2c35;
+  --color-brand-sage: #83907b;
+  --color-brand-forest: #374030;
+  --color-accent-pink: #f8d9de;
+  --color-accent-green: #c9d7b5;
+  --color-modal-overlay: rgba(0, 0, 0, 0.7);
+  --font-sans: var(--font-raleway);
+}

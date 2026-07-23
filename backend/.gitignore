@@ -1,0 +1,18 @@
+node_modules/
+**/node_modules/
+
+# Lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
+
+dist/
+coverage/
+*.tsbuildinfo
+
+.env
+.env.*.local
+
+*.log
