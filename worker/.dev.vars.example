@@ -1,0 +1,22 @@
+# Copie este arquivo para .dev.vars e preencha com seus valores de TESTE.
+# O .dev.vars real está no .gitignore e NUNCA deve ser commitado.
+#
+# Em produção, use `wrangler secret put <NOME>` para definir cada secret
+# diretamente na Cloudflare — eles não vivem em arquivo algum.
+
+# Chave de API do Resend (https://resend.com/api-keys)
+# Começa com "re_" — use uma key de teste/domínio de teste em dev.
+RESEND_API_KEY=re_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Endereço de destino do e-mail (da nutricionista).
+# Em produção: mreginabritto@gmail.com
+DEST_EMAIL=teste@example.com
+
+# Origem permitida (CORS) — a URL exata de onde o formulário é servido.
+# Em dev: http://localhost:8080
+# Em prod: https://<usuario>.github.io
+ALLOWED_ORIGIN=http://localhost:8080
+
+# Domínio de envio configurado no Resend (remetente).
+# Ex.: onboarding@resend.dev (domínio de teste) ou contato@seudominio.com
+FROM_EMAIL=onboarding@resend.dev

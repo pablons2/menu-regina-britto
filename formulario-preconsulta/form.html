@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pré-Consulta | Regina Britto — Nutricionista</title>
+    <meta
+      name="description"
+      content="Formulário de pré-consulta nutricional. Dados utilizados exclusivamente para o seu atendimento."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FAF8F3" />
+
+    <!--
+      CSP (PRD seção 8.3): bloqueia scripts inline e restringe connect-src
+      ao endpoint do Worker. Após `wrangler deploy` (ver worker/README.md),
+      substitua WORKER_ORIGIN pela URL base do Worker (sem /submit).
+      Ex.: https://regina-form-worker.<sua-conta>.workers.dev
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' WORKER_ORIGIN; base-uri 'none'; form-action 'self';"
+    />
+
+    <link rel="icon" href="/static/imgs/laranja-dourada.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho fixo com blur (PRD seção 7) -->
+    <header class="app-header">
+      <a class="app-header__brand" href="/">
+        <img src="/static/imgs/logo.png" alt="Logo Regina Britto Nutricionista" />
+        <span>Pré-Consulta</span>
+      </a>
+    </header>
+
+    <!-- Barra de progresso — 8 segmentos (PRD seção 7) -->
+    <div class="progress-bar" aria-label="Progresso do formulário">
+      <span class="progress-bar__segment is-active"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+      <span class="progress-bar__segment"></span>
+    </div>
+
+    <main class="main">
+      <form id="form-preconsulta" novalidate>
+        <!-- ====================================================================
+             ETAPA 1 — Dados Pessoais
+             ==================================================================== -->
+        <section class="step is-current" data-step="1">
+          <h1 class="step__title">Dados pessoais</h1>
+          <p class="step__subtitle">Vamos começar com suas informações básicas.</p>
+
+          <div class="card">
+            <div class="field">
+              <input class="field__input" type="text" id="nome" name="nome"
+                placeholder=" " maxlength="60" autocomplete="given-name" />
+              <label class="field__label" for="nome">Nome</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="sobrenome" name="sobrenome"
+                placeholder=" " maxlength="60" autocomplete="family-name" />
+              <label class="field__label" for="sobrenome">Sobrenome</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="date" id="data_nascimento" name="data_nascimento"
+                placeholder=" " autocomplete="bday" />
+              <label class="field__label" for="data_nascimento">Data de nascimento</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Sexo</legend>
+              <div class="choice-list">
+                <label class="choice">
+                  <input type="radio" name="sexo" id="sexo_feminino" value="feminino" />
+                  <span class="choice__text">Feminino</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="sexo" id="sexo_masculino" value="masculino" />
+                  <span class="choice__text">Masculino</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="sexo" id="sexo_outro" value="outro" />
+                  <span class="choice__text">Outro / Prefiro não dizer</span>
+                </label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="field">
+              <input class="field__input" type="number" id="idade" name="idade"
+                placeholder=" " min="1" max="120" inputmode="numeric" />
+              <label class="field__label" for="idade">Idade</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="number" id="altura_cm" name="altura_cm"
+                placeholder=" " min="50" max="250" step="0.1" inputmode="decimal" />
+              <label class="field__label" for="altura_cm">Altura (cm)</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 2 — Dados Clínicos/Patologias
+             ==================================================================== -->
+        <section class="step" data-step="2">
+          <h1 class="step__title">Dados clínicos</h1>
+          <p class="step__subtitle">Conte sobre seus objetivos e histórico de saúde.</p>
+
+          <div class="card">
+            <div class="field">
+              <textarea class="field__textarea" id="objetivos" name="objetivos"
+                placeholder=" " maxlength="500"></textarea>
+              <label class="field__label" for="objetivos">Quais são seus objetivos com a consulta?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <textarea class="field__textarea" id="dificuldade_alimentar" name="dificuldade_alimentar"
+                placeholder=" " maxlength="500"></textarea>
+              <label class="field__label" for="dificuldade_alimentar">Qual a sua maior dificuldade com alimentação?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <textarea class="field__textarea" id="atitudes_emagrecer" name="atitudes_emagrecer"
+                placeholder=" " maxlength="500"></textarea>
+              <label class="field__label" for="atitudes_emagrecer">Já tentou emagrecer antes? Como foi?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Possui alguma patologia? (opcional)</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="checkbox" name="patologias" value="diabetes" /><span class="choice__text">Diabetes</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="hipertensao" /><span class="choice__text">Hipertensão</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="colesterol_alto" /><span class="choice__text">Colesterol alto</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="tiroides" /><span class="choice__text">Problemas de tireoide</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="refluxo" /><span class="choice__text">Refluxo / gastrite</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="intestino" /><span class="choice__text">Intestino preso / solto</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="anemia" /><span class="choice__text">Anemia</span></label>
+                <label class="choice"><input type="checkbox" name="patologias" value="outra" /><span class="choice__text">Outra</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="field">
+              <textarea class="field__textarea" id="uso_medicamentos" name="uso_medicamentos"
+                placeholder=" " maxlength="300"></textarea>
+              <label class="field__label" for="uso_medicamentos">Faz uso de algum medicamento? Quais?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Ansiedade, depressão ou irritabilidade? (opcional)</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="checkbox" name="sintomas_emocionais" value="ansiedade" /><span class="choice__text">Ansiedade</span></label>
+                <label class="choice"><input type="checkbox" name="sintomas_emocionais" value="depressao" /><span class="choice__text">Depressão</span></label>
+                <label class="choice"><input type="checkbox" name="sintomas_emocionais" value="irritabilidade" /><span class="choice__text">Irritabilidade</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="field">
+              <textarea class="field__textarea" id="medicamento_controlado" name="medicamento_controlado"
+                placeholder=" " maxlength="300"></textarea>
+              <label class="field__label" for="medicamento_controlado">Usa algum medicamento controlado? Qual?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Como está seu apetite?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="apetite" id="apetite_bom" value="bom" /><span class="choice__text">Bom</span></label>
+                <label class="choice"><input type="radio" name="apetite" id="apetite_regular" value="regular" /><span class="choice__text">Regular</span></label>
+                <label class="choice"><input type="radio" name="apetite" id="apetite_fraco" value="fraco" /><span class="choice__text">Fraco</span></label>
+                <label class="choice"><input type="radio" name="apetite" id="apetite_excessivo" value="excessivo" /><span class="choice__text">Excessivo</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="field">
+              <textarea class="field__textarea" id="motivo_apetite" name="motivo_apetite"
+                placeholder=" " maxlength="300"></textarea>
+              <label class="field__label" for="motivo_apetite">Algum motivo específico para esse apetite?</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 3 — Hábitos Alimentares (campos condicionais)
+             ==================================================================== -->
+        <section class="step" data-step="3">
+          <h1 class="step__title">Hábitos alimentares</h1>
+          <p class="step__subtitle">Restrições, refeições fora e consumo de álcool/tabaco.</p>
+
+          <div class="card">
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Tem alergia ou intolerância alimentar?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="alergia" value="sim" /><span class="choice__text">Sim</span></label>
+                <label class="choice"><input type="radio" name="alergia" value="nao" /><span class="choice__text">Não</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="conditional" data-show-when="alergia" data-show-value="sim">
+              <div class="field">
+                <input class="field__input" type="text" id="alergia_qual" name="alergia_qual"
+                  placeholder=" " maxlength="200" />
+                <label class="field__label" for="alergia_qual">Quais?</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Costuma fazer refeições fora de casa?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="refeicoes_fora" value="sim" /><span class="choice__text">Sim</span></label>
+                <label class="choice"><input type="radio" name="refeicoes_fora" value="nao" /><span class="choice__text">Não</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="conditional" data-show-when="refeicoes_fora" data-show-value="sim">
+              <div class="field">
+                <input class="field__input" type="number" id="refeicoes_quantas" name="refeicoes_quantas"
+                  placeholder=" " min="1" max="30" inputmode="numeric" />
+                <label class="field__label" for="refeicoes_quantas">Quantas por semana?</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <input class="field__input" type="text" id="refeicoes_quais" name="refeicoes_quais"
+                  placeholder=" " maxlength="300" />
+                <label class="field__label" for="refeicoes_quais">Quais refeições?</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">É vegetariano ou vegano?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="vegetariano" value="vegetariano" /><span class="choice__text">Vegetariano</span></label>
+                <label class="choice"><input type="radio" name="vegetariano" value="vegano" /><span class="choice__text">Vegano</span></label>
+                <label class="choice"><input type="radio" name="vegetariano" value="nao" /><span class="choice__text">Não</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Consome álcool?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="alcool" value="sim" /><span class="choice__text">Sim</span></label>
+                <label class="choice"><input type="radio" name="alcool" value="nao" /><span class="choice__text">Não</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="conditional" data-show-when="alcool" data-show-value="sim">
+              <div class="field">
+                <input class="field__input" type="text" id="alcool_frequencia" name="alcool_frequencia"
+                  placeholder=" " maxlength="200" />
+                <label class="field__label" for="alcool_frequencia">Com qual frequência?</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-group__legend">Fuma?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="tabagismo" value="sim" /><span class="choice__text">Sim</span></label>
+                <label class="choice"><input type="radio" name="tabagismo" value="nao" /><span class="choice__text">Não</span></label>
+              </div>
+              <span class="field-group__error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="conditional" data-show-when="tabagismo" data-show-value="sim">
+              <div class="field">
+                <input class="field__input" type="text" id="tabagismo_frequencia" name="tabagismo_frequencia"
+                  placeholder=" " maxlength="200" />
+                <label class="field__label" for="tabagismo_frequencia">Quantos por dia?</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 4 — Rotina
+             ==================================================================== -->
+        <section class="step" data-step="4">
+          <h1 class="step__title">Rotina</h1>
+          <p class="step__subtitle">Como é seu dia a dia de trabalho e lazer.</p>
+
+          <div class="card">
+            <div class="field">
+              <textarea class="field__textarea" id="rotina_trabalho" name="rotina_trabalho"
+                placeholder=" " maxlength="800"></textarea>
+              <label class="field__label" for="rotina_trabalho">Descreva sua rotina de trabalho</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="number" id="horas_pe" name="horas_pe"
+                placeholder=" " min="0" max="24" step="0.5" inputmode="decimal" />
+              <label class="field__label" for="horas_pe">Horas em pé por dia</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="number" id="horas_sentado" name="horas_sentado"
+                placeholder=" " min="0" max="24" step="0.5" inputmode="decimal" />
+              <label class="field__label" for="horas_sentado">Horas sentado por dia</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="number" id="horas_tv" name="horas_tv"
+                placeholder=" " min="0" max="24" step="0.5" inputmode="decimal" />
+              <label class="field__label" for="horas_tv">Horas em frente à TV/computador</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 5 — Exercícios Físicos
+             ==================================================================== -->
+        <section class="step" data-step="5">
+          <h1 class="step__title">Exercícios físicos</h1>
+          <p class="step__subtitle">Todos os campos são opcionais.</p>
+
+          <div class="card">
+            <div class="field">
+              <input class="field__input" type="text" id="exercicio_tipo" name="exercicio_tipo"
+                placeholder=" " maxlength="200" />
+              <label class="field__label" for="exercicio_tipo">Tipo de exercício</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="exercicio_horario" name="exercicio_horario"
+                placeholder=" " maxlength="200" />
+              <label class="field__label" for="exercicio_horario">Horário</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="exercicio_frequencia" name="exercicio_frequencia"
+                placeholder=" " maxlength="200" />
+              <label class="field__label" for="exercicio_frequencia">Frequência semanal</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="exercicio_duracao" name="exercicio_duracao"
+                placeholder=" " maxlength="200" />
+              <label class="field__label" for="exercicio_duracao">Duração de cada sessão</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 6 — Histórico de Peso
+             ==================================================================== -->
+        <section class="step" data-step="6">
+          <h1 class="step__title">Histórico de peso</h1>
+          <p class="step__subtitle">Conte sua trajetória com o peso e dietas anteriores.</p>
+
+          <div class="card">
+            <div class="field">
+              <textarea class="field__textarea" id="historico_peso" name="historico_peso"
+                placeholder=" " maxlength="1000"></textarea>
+              <label class="field__label" for="historico_peso">Peso máximo, peso mínimo, dietas já feitas, satisfação atual e dificuldades</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 7 — Motivação e Hábitos Emocionais
+             ==================================================================== -->
+        <section class="step" data-step="7">
+          <h1 class="step__title">Motivação e hábitos emocionais</h1>
+          <p class="step__subtitle">A relação entre emoção e alimentação é importante.</p>
+
+          <div class="card">
+            <div class="field">
+              <textarea class="field__textarea" id="motivacao" name="motivacao"
+                placeholder=" " maxlength="1000"></textarea>
+              <label class="field__label" for="motivacao">O que te motiva, como se sente hoje e como é sua relação emoção×comida</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             ETAPA 8 — Outras Informações + LGPD + Honeypot
+             ==================================================================== -->
+        <section class="step" data-step="8">
+          <h1 class="step__title">Outras informações</h1>
+          <p class="step__subtitle">Algum detalhe extra e consentimento para envio.</p>
+
+          <div class="card">
+            <div class="field">
+              <textarea class="field__textarea" id="outras_informacoes" name="outras_informacoes"
+                placeholder=" " maxlength="1000"></textarea>
+              <label class="field__label" for="outras_informacoes">Outras informações que julgar relevantes (opcional)</label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <!-- Consentimento LGPD (PRD seção 8.5) -->
+            <div class="field-group">
+              <label class="consent">
+                <input type="checkbox" id="lgpd_consent" name="lgpd_consent" />
+                <span class="consent__text">
+                  Consentimento LGPD (Art. 5º, XI): autorizo o tratamento dos meus dados
+                  pessoais e de saúde aqui fornecidos, exclusivamente para fins de
+                  pré-consulta nutricional com Regina Britto, sem venda ou
+                  compartilhamento com terceiros. Os dados são enviados por e-mail e não
+                  armazenados em banco. Ver nossa
+                  <a href="/formulario-preconsulta/privacidade.html">política de privacidade</a>.
+                </span>
+              </label>
+              <span class="field-group__error" aria-live="polite"></span>
+            </div>
+
+            <!-- Honeypot anti-bot (PRD seção 8.2) — fora da tela, NÃO usar display:none -->
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Não preencha este campo</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Ações de navegação -->
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="btn-back" disabled>Voltar</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Avançar</button>
+        </div>
+      </form>
+
+      <!-- Tela de sucesso (PRD M8) -->
+      <div class="status-screen" id="screen-success" style="display:none;">
+        <div class="status-screen__icon status-screen__icon--success" aria-hidden="true">✓</div>
+        <h2 class="status-screen__title">Pré-consulta enviada!</h2>
+        <p class="status-screen__text">
+          Recebemos suas respostas. A nutricionista entrará em contato em breve.
+        </p>
+        <a class="btn btn-primary" href="/" style="max-width:280px;">Voltar ao início</a>
+      </div>
+
+      <!-- Tela de erro (PRD M8) -->
+      <div class="status-screen" id="screen-error" style="display:none;">
+        <div class="status-screen__icon status-screen__icon--error" aria-hidden="true">!</div>
+        <h2 class="status-screen__title">Não foi possível enviar</h2>
+        <p class="status-screen__text" id="screen-error-text">
+          Ocorreu um erro. Seus dados continuam preenchidos — tente novamente em instantes.
+        </p>
+        <button type="button" class="btn btn-primary" id="btn-retry" style="max-width:280px;">Tentar novamente</button>
+      </div>
+    </main>
+
+    <script src="js/validators.js"></script>
+    <script src="js/formState.js"></script>
+    <script src="js/stepper.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

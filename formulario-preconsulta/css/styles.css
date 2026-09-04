@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Formulário de Pré-Consulta — Design System Apple-like, mobile-first
+   Conforme PRD docs/formulario-consulta-prd.md (seção 7)
+   ========================================================================== */
+
+:root {
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ===== Paleta da marca Regina Britto =====
+     Dourados: cor principal da marca
+     Verdes sálvia: elemento natural/nutrição
+     Rosa blush: detalhe delicado
+     Branco e cinza quente: fundo e respiro
+  */
+  --color-gold: #B39741;            /* Dourado principal */
+  --color-gold-light: #C8AB5A;      /* Dourado claro */
+  --color-gold-champagne: #CEB470;  /* Champagne dourado */
+  --color-sage: #A3B18A;            /* Verde sálvia */
+  --color-sage-light: #ADB996;      /* Verde sálvia claro */
+  --color-blush: #F7D5DD;           /* Rosa blush */
+  --color-white: #FFFFFF;           /* Branco */
+  --color-warm-gray: #646361;       /* Cinza quente */
+
+  /* Cores — modo claro (aplicação da paleta) */
+  --color-bg: #FAF8F3;              /* Off-white com toque champagne */
+  --color-surface: #FFFFFF;
+  --color-text-primary: #2A2823;    /* Quase preto, levemente quente */
+  --color-text-secondary: #646361;  /* Cinza quente da marca */
+  --color-accent: #B39741;          /* Dourado principal como accent */
+  --color-accent-pressed: #8C7530;  /* Dourado mais escuro (pressed) */
+  --color-accent-soft: #CEB470;     /* Champagne para destaques suaves */
+  --color-secondary: #A3B18A;       /* Verde sálvia como secundária */
+  --color-secondary-soft: #ADB996;  /* Sálvia claro */
+  --color-border: #E4DCC8;          /* Borda champagne suave */
+  --color-blush: #F7D5DD;           /* Rosa blush para detalhes */
+  --color-error: #C0392B;           /* Vermelho terroso, harmoniza com a paleta */
+  --color-success: #7B9E6B;         /* Verde sage mais profundo para sucesso */
+
+  /* Espaçamento (escala 4pt) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+
+  /* Raio e sombra */
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 8px 30px rgba(179, 151, 65, 0.08);
+
+  /* Movimento */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+
+  /* Layout */
+  --content-max-width: 640px;
+  --header-height: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1A1814;            /* Off-black com toque dourado */
+    --color-surface: #252320;       /* Surface levemente quente */
+    --color-text-primary: #F5F0E6;  /* Off-white quente */
+    --color-text-secondary: #B5A98A;/* Dourado suave para texto secundário */
+    --color-border: #3A3528;        /* Borda escura com tom champagne */
+    --color-accent: #CEB470;        /* Champagne dourado no dark (mais visível) */
+    --color-accent-pressed: #B39741;
+    --color-accent-soft: #C8AB5A;
+    --color-secondary: #ADB996;
+    --color-secondary-soft: #A3B18A;
+    --color-blush: #E8C2CB;         /* Rosa blush um pouco mais escuro no dark */
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------- Reset mínimo ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; }
+
+/* ---------- Cabeçalho fixo com blur ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-accent);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.app-header__brand img { height: 28px; width: auto; }
+
+/* ---------- Barra de progresso ---------- */
+.progress-bar {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4) 0;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.progress-bar__segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background var(--duration-base) var(--ease-standard);
+}
+
+.progress-bar__segment.is-active {
+  background: var(--color-accent);
+}
+
+.progress-bar__segment.is-done {
+  background: var(--color-secondary);
+}
+
+/* ---------- Container principal ---------- */
+.main {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+/* ---------- Etapas (wizard) ---------- */
+.step {
+  display: none;
+  animation: step-enter var(--duration-base) var(--ease-standard);
+}
+
+.step.is-current { display: block; }
+
+@keyframes step-enter {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.step__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-primary);
+}
+
+.step__subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin: 0 0 var(--space-5);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Campo com label flutuante ---------- */
+.field {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.field__input,
+.field__textarea,
+.field__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 22px var(--space-3) 8px;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field__textarea {
+  min-height: 120px;
+  resize: vertical;
+  padding-top: 28px;
+}
+
+.field__select {
+  padding-right: var(--space-6);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%23646361' d='M6 8L2 4h8z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+}
+
+.field__input:focus,
+.field__textarea:focus,
+.field__select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.field__label {
+  position: absolute;
+  top: 14px;
+  left: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: transform var(--duration-fast) var(--ease-standard),
+              font-size var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+  transform-origin: left top;
+}
+
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label,
+.field__textarea:focus + .field__label,
+.field__textarea:not(:placeholder-shown) + .field__label,
+.field__select:focus + .field__label,
+.field__select.has-value + .field__label {
+  transform: translateY(-8px) scale(0.8);
+  color: var(--color-accent);
+}
+
+.field__hint {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.field__error {
+  display: none;
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+.field.has-error .field__input,
+.field.has-error .field__textarea,
+.field.has-error .field__select {
+  border-color: var(--color-error);
+}
+
+.field.has-error .field__error { display: block; }
+
+/* ---------- Grupos de rádio / checkbox ---------- */
+.field-group {
+  margin-bottom: var(--space-4);
+}
+
+.field-group__legend {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard);
+}
+
+.choice:hover { background: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface)); }
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.choice__text { font-size: 0.95rem; }
+
+.choice:has(input:checked) {
+  border-color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+}
+
+.field-group__error {
+  display: none;
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+.field-group.has-error .field-group__error { display: block; }
+
+/* ---------- Campo condicional (sub-campo) ---------- */
+.conditional {
+  display: none;
+  margin-top: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-secondary);
+  animation: step-enter var(--duration-fast) var(--ease-standard);
+}
+
+.conditional.is-visible { display: block; }
+
+/* ---------- Botões ---------- */
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 var(--space-5);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+  font-family: inherit;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  flex: 1;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover { background: var(--color-accent-pressed); }
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent);
+  padding: 0 var(--space-3);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---------- Honeypot (fora da tela, NUNCA display:none) ---------- */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* ---------- Tela de sucesso / erro ---------- */
+.status-screen {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+}
+
+.status-screen__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.status-screen__icon--success { background: color-mix(in srgb, var(--color-success) 18%, transparent); color: var(--color-success); }
+.status-screen__icon--error   { background: color-mix(in srgb, var(--color-error) 18%, transparent); color: var(--color-error); }
+
+.status-screen__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+}
+
+.status-screen__text {
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-5);
+}
+
+/* ---------- Consentimento LGPD ---------- */
+.consent {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-blush) 35%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-blush) 60%, transparent);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.consent__text {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.consent__text a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.consent__text a:hover { text-decoration: underline; }
+
+/* ---------- Acessibilidade ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

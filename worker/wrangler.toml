@@ -1,0 +1,21 @@
+name = "regina-form-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Rate limiting via KV — namespace criado no deploy.
+# O bind "RATE_LIMIT" fica disponível em env.RATE_LIMIT no código.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "SUBSTITUA_PELO_ID_DO_KV_NAMESPACE"
+
+# Variáveis públicas (não-secretas) — editáveis aqui.
+# Segredos vão via `wrangler secret put`, NUNCA neste arquivo.
+[vars]
+# Origem permitida (CORS). Em produção: https://<usuario>.github.io
+ALLOWED_ORIGIN = "http://localhost:8080"
+# Limite de submissões por IP por janela (em segundos).
+RATE_LIMIT_MAX = "5"
+RATE_LIMIT_WINDOW_SECONDS = "3600"
+# Tamanho máximo do payload em bytes (~20kb conforme PRD 8.2).
+MAX_PAYLOAD_BYTES = "20480"

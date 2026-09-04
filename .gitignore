@@ -1,0 +1,27 @@
+# Secrets — nunca commitar
+.env
+.env.*
+.dev.vars
+.dev.vars.local
+!.dev.vars.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cloudflare/Wrangler
+.worker/
+.dev.vars
+wrangler.toml.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

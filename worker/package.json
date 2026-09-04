@@ -1,0 +1,21 @@
+{
+  "name": "regina-form-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker — endpoint /submit do formulário de pré-consulta da Regina Britto Nutricionista. Valida, sanitiza e envia e-mail via Resend.",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}

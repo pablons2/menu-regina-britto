@@ -1,11 +1,11 @@
 const modal_clinicas = document.getElementById('modal-clinicas')
 
-const OpenModal = () => {
-  modal_clinicas.classList.add('flex')
+function OpenModal() {
+  modal_clinicas.style.display = 'flex'
 }
 
-const FecharModal = () => {
-  modal_clinicas.classList.remove('flex')
+function FecharModal() {
+  modal_clinicas.style.display = 'none'
 }
 
 const id_list_menu_principal = document.getElementById('list-menu-principal')
@@ -15,7 +15,7 @@ const list_menu_principal = [
     class:
       ' bg-[#f8d9de] text-[#5e2c35] font-medium py-4 rounded-full shadow-sm transition hover:brightness-95 w-[90%]  cursor-pointer',
     item_name: 'Formulário Pré Cadastro',
-    link: 'https://form.jotform.com/243107544269660',
+    link: 'formulario-preconsulta/form.html',
   },
   {
     class:
@@ -39,9 +39,9 @@ const list_menu_principal = [
 
 list_menu_principal.map((item) => {
   if (item.item_name === 'Clínicas') {
-    id_list_menu_principal.innerHTML += `<li class="${item.class}" onclick="${item.onclick}"><a href="#">${item.item_name}</a></li>`
+    id_list_menu_principal.innerHTML += `<li class="${item.class}" onclick="${item.onclick}"><a class="block w-full" href="#">${item.item_name}</a></li>`
   } else {
-    id_list_menu_principal.innerHTML += `<li class="${item.class}"><a href="${item.link}">${item.item_name}</a></li>`
+    id_list_menu_principal.innerHTML += `<li class="${item.class}"><a class="block w-full" href="${item.link}">${item.item_name}</a></li>`
   }
 })
 
